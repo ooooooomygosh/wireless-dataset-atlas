@@ -1,0 +1,74 @@
+---
+import type { GetStaticPaths } from "astro";
+import Base from "../../../layouts/Base.astro";
+import RadioMatrix from "../../../components/RadioMatrix.astro";
+import { t, LANGS, type Lang } from "../../../lib/data.ts";
+import { RADIO_ITEM } from "../../../i18n/enums.ts";
+import { radio, radioRepo, readOn, docsOnly } from "../../../lib/radio.ts";
+export const getStaticPaths = (() => LANGS.map((lang) => ({ params: { lang } }))) satisfies GetStaticPaths;
+const lang = Astro.params.lang as Lang;
+const n = radio.releases.length;
+const gated = radio.releases.filter(docsOnly).length;
+const tiers = ([0, 1] as const).map((tier) => ({ tier, items: radio.items.filter((i) => i.tier === tier) }));
+const repoName = radioRepo.root.replace("https://github.com/", "");
+---
+<Base lang={lang} nav="radio" title={t(lang, "radio.title")} description={t(lang, "radio.lead", { n })}>
+  <div class="page-head"><h1>{t(lang, "radio.title")}</h1><p>{t(lang, "radio.lead", { n })}</p></div>
+  <nav class="row" style="gap:8px;margin-bottom:8px">
+    <a class="tag" href="#record">{t(lang, "radio.record")}</a>
+    <a class="tag" href="#matrix">{t(lang, "radio.matrix")}</a>
+    <a class="tag" href="#publishers">{t(lang, "radio.publishers")}</a>
+    <a class="tag" href="#developers">{t(lang, "radio.developers")}</a>
+    <a class="tag" href="#contest">{t(lang, "radio.contest")}</a>
+  </nav>
+
+  <section id="record" class="section rd-anchor">
+    <h2>{t(lang, "radio.record")}</h2>
+    <p class="body">{t(lang, "radio.record.p")}</p>
+    {tiers.map(({ tier, items }) => (
+      <>
+        <h3 class="sub">{t(lang, `radio.tier.${tier}`)} · {t(lang, `radio.tier.${tier}.name`)}</h3>
+        <dl class="spec rd-spec">
+          {items.map((i) => (<><dt>{RADIO_ITEM[i.id][lang]}</dt><dd>{RADIO_ITEM[i.id].what[lang]}</dd></>))}
+        </dl>
+        <p class="faint small rd-tier-note">{t(lang, `radio.tier.${tier}.note`)}</p>
+      </>
+    ))}
+    <p class="body" style="margin-top:16px">{t(lang, "radio.record.why")}</p>
+    <h3 class="sub">{t(lang, "radio.scope")}</h3>
+    <p class="body">{t(lang, "radio.scope.p", { n, gated, date: readOn(lang) })}</p>
+    <p class="body">{t(lang, "radio.scope.source")} <a href={radioRepo.root} rel="noopener">{repoName} ↗</a></p>
+  </section>
+
+  <section id="matrix" class="section rd-anchor">
+    <h2>{t(lang, "radio.matrix")}</h2>
+    <p class="body">{t(lang, "radio.matrix.note")} {t(lang, "radio.matrix.none")}</p>
+    <RadioMatrix lang={lang} />
+  </section>
+
+  <section class="section two rd-next">
+    <div id="publishers" class="rd-anchor">
+      <h2>{t(lang, "radio.publishers")}</h2>
+      <p class="body">{t(lang, "radio.publishers.p")}</p>
+      <ul class="plain">
+        <li><a href={radioRepo.template} rel="noopener">{t(lang, "radio.publishers.template")} ↗</a></li>
+        <li><a href={radioRepo.checker} rel="noopener">{t(lang, "radio.publishers.checker")} ↗</a></li>
+        <li><a href={radioRepo.rubric} rel="noopener">{t(lang, "radio.publishers.rubric")} ↗</a></li>
+      </ul>
+    </div>
+    <div id="developers" class="rd-anchor">
+      <h2>{t(lang, "radio.developers")}</h2>
+      <p class="body">{t(lang, "radio.developers.p")}</p>
+      <ul class="plain">
+        <li><a href={radioRepo.recordCheck} rel="noopener">{t(lang, "radio.developers.record")} ↗</a></li>
+        <li><a href={radioRepo.loaderVectors} rel="noopener">{t(lang, "radio.developers.vectors")} ↗</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contest" class="section rd-anchor">
+    <h2>{t(lang, "radio.contest")}</h2>
+    <p class="body">{t(lang, "radio.contest.p")}</p>
+    <a class="btn" href={radioRepo.issues} rel="noopener">{t(lang, "radio.contest.link")} ↗</a>
+  </section>
+</Base>

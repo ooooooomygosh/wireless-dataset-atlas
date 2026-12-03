@@ -1,0 +1,10 @@
+---
+// One of three marks, told apart by shape: full disc, half disc, open ring.
+import type { GradeKind } from "../lib/radio.ts";
+interface Props { kind: GradeKind }
+const { kind } = Astro.props;
+---
+<svg class={`rd-mark ${kind}`} viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  <circle cx="8" cy="8" r="6" />
+  {kind === "part" && <path d="M8 2a6 6 0 0 0 0 12z" />}
+</svg>

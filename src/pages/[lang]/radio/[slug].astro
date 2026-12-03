@@ -1,0 +1,129 @@
+---
+import type { GetStaticPaths } from "astro";
+import Base from "../../../layouts/Base.astro";
+import RadioMark from "../../../components/RadioMark.astro";
+import { allDatasets, t, LANGS, type Lang } from "../../../lib/data.ts";
+import { RADIO_ITEM, RADIO_GROUP } from "../../../i18n/enums.ts";
+import { radio, radioRepo, radioSlug, radioPath, gradeKind, gradeLabel, tally, docsOnly, gradedFrom, reviewLabel, readOn, catalogIdOf, fieldRows, recordTable } from "../../../lib/radio.ts";
+
+export const getStaticPaths = (() =>
+  LANGS.flatMap((lang) => radio.releases.map((r) => ({ params: { lang, slug: radioSlug(r.id) }, props: { r } })))) satisfies GetStaticPaths;
+
+const lang = Astro.params.lang as Lang;
+const { r } = Astro.props;
+const catalog = (await allDatasets()).find((d) => d.id === catalogIdOf(r));
+const en = lang === "zh" ? "en" : undefined; // findings, quotations and datasheet values stay in English
+const date = readOn(lang);
+const key: [string, string][] = [
+  [t(lang, "radio.version"), r.version_or_date],
+  [t(lang, "radio.readOn"), date],
+  [t(lang, "radio.gradedFrom"), gradedFrom(r, lang)],
+  [t(lang, "radio.review"), reviewLabel(r, lang)],
+  [t(lang, "radio.summary"), t(lang, "radio.summary.value", tally(r))],
+];
+const units = recordTable(r.radio_units);
+---
+<Base lang={lang} nav="radio" title={`${r.name} · ${t(lang, "radio.sheetOf")}`} description={t(lang, "radio.desc", { name: r.name, date })}>
+  <div class="crumb"><a href={radioPath(lang)}>{t(lang, "radio.title")}</a></div>
+  <div class="detail-head">
+    <div>
+      <h1>{r.name}</h1>
+      <div class="tags" style="margin-top:10px">
+        <span class="tag">{RADIO_GROUP[r.group]?.[lang] ?? r.group}</span>
+        {catalog && <a class="tag" href={`/${lang}/datasets/${catalog.id}/`}>{t(lang, "radio.catalog")} · {catalog.name}</a>}
+      </div>
+      {r.sheet_name !== r.name && <p class="lead" lang={en}>{r.sheet_name}</p>}
+    </div>
+    <div class="actions">
+      <a class="btn primary" href={r.url} rel="noopener">{t(lang, "radio.release")} ↗</a>
+      <a class="btn" href={r.json_url} rel="noopener">{t(lang, "radio.json")} ↗</a>
+      <a class="btn" href={r.pdf_url} rel="noopener">{t(lang, "radio.pdf")} ↗</a>
+    </div>
+  </div>
+
+  <dl class="keyfacts">
+    {key.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+  </dl>
+  <div class="rd-notes">
+    <p>{t(lang, "radio.review.note")} <a href={radioRepo.issues} rel="noopener">{t(lang, "radio.contestThis")} ↗</a></p>
+    {docsOnly(r) && <p>{t(lang, "radio.gated")}</p>}
+  </div>
+
+  <div class="detail-grid">
+    <div class="detail-main">
+      {radio.items.map((item) => {
+        const c = r.cells[item.id];
+        const kind = gradeKind(c.grade);
+        const rows = fieldRows(c.fields);
+        return (
+          <section class="block rd-item" id={radioSlug(item.id)}>
+            <div class="rd-panel-h">
+              <h2>{RADIO_ITEM[item.id][lang]}</h2>
+              <span class={`rd-grade ${kind}`}><RadioMark kind={kind} />{gradeLabel(c, lang)}</span>
+            </div>
+            <p class="faint small rd-what">{t(lang, `radio.tier.${item.tier}`)} · {RADIO_ITEM[item.id].what[lang]}</p>
+            <h3 class="sub">{t(lang, "radio.finding")}</h3>
+            <p class="body" lang={en}>{c.finding}</p>
+            <h3 class="sub">{t(lang, kind === "none" ? "radio.quote.nearest" : "radio.quote")}</h3>
+            <blockquote class="rd-quote" lang={en} cite={c.source_url}>
+              <p>{c.quotation}</p>
+              <footer>{c.locator} · <a href={c.source_url} rel="noopener">{c.source_display} ↗</a></footer>
+            </blockquote>
+            <p class="faint small">{t(lang, "radio.entries", { stated: c.entries_stated, total: c.entries_total })}</p>
+            <h3 class="sub">{t(lang, "radio.fields")}</h3>
+            {rows.length > 0 ? (
+              <dl class="spec rd-fields" lang={en}>
+                {rows.map((f) => (
+                  <>
+                    <dt><code>{f.key}</code></dt>
+                    <dd>
+                      {"text" in f ? f.text : (
+                        <div class="table-wrap"><table>
+                          <thead><tr>{f.cols.map((k) => <th><code>{k}</code></th>)}</tr></thead>
+                          <tbody>{f.rows.map((row) => <tr>{row.map((v) => <td>{v || "—"}</td>)}</tr>)}</tbody>
+                        </table></div>
+                      )}
+                    </dd>
+                  </>
+                ))}
+              </dl>
+            ) : <p class="faint small">{t(lang, "radio.fields.none")}</p>}
+            {c.sheet_sources.length > 0 && (
+              <details class="io-box">
+                <summary>{t(lang, "radio.sheetSources", { n: c.sheet_sources.length })}</summary>
+                <ul class="plain rd-sources" lang={en}>
+                  {c.sheet_sources.map((s) => <li>{s.locator} · <a href={s.url} rel="noopener">{s.display} ↗</a></li>)}
+                </ul>
+              </details>
+            )}
+          </section>
+        );
+      })}
+
+      {units.rows.length > 0 && (
+        <section class="block rd-item" id="units">
+          <h2>{t(lang, "radio.units")}</h2>
+          <div class="table-wrap rd-units" lang={en}><table>
+            <thead><tr>{units.cols.map((k) => <th><code>{k}</code></th>)}</tr></thead>
+            <tbody>{units.rows.map((row) => <tr>{row.map((v) => <td>{v || "—"}</td>)}</tr>)}</tbody>
+          </table></div>
+        </section>
+      )}
+    </div>
+
+    <aside class="detail-side rd-side">
+      <h2 style="margin:0 0 10px">{t(lang, "radio.items")}</h2>
+      <ul class="side-list">
+        {radio.items.map((item) => {
+          const c = r.cells[item.id];
+          return <li><a href={`#${radioSlug(item.id)}`}>{RADIO_ITEM[item.id][lang]}</a><div class="sub"><RadioMark kind={gradeKind(c.grade)} /> {gradeLabel(c, lang)}</div></li>;
+        })}
+        {units.rows.length > 0 && <li><a href="#units">{t(lang, "radio.units")}</a></li>}
+      </ul>
+      <ul class="side-list rd-more">
+        {catalog && <li><a href={`/${lang}/datasets/${catalog.id}/`}>{t(lang, "radio.catalog")} · {catalog.name}</a></li>}
+        <li><a href={radioPath(lang)}>{t(lang, "radio.all")}</a></li>
+      </ul>
+    </aside>
+  </div>
+</Base>

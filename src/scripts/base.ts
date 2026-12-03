@@ -10,6 +10,9 @@ document.getElementById("theme")?.addEventListener("click", () => {
   try { localStorage.setItem("atlas-theme", next); } catch {}
 });
 
+// on narrow screens the nav scrolls sideways; keep the current section in view
+document.querySelector<HTMLElement>('.nav a[aria-current="page"]')?.scrollIntoView({ block: "nearest", inline: "nearest" });
+
 // keep query string when switching language
 const sw = document.getElementById("lang-switch") as HTMLAnchorElement | null;
 sw?.addEventListener("click", () => { sw.href = sw.pathname + location.search + location.hash; });
