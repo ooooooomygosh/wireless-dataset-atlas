@@ -139,11 +139,12 @@ export const RADIO_ITEM: Record<string, L & { what: L }> = {
     },
   },
 };
-export const RADIO_GRADE: Record<"full" | "part" | "none" | "inferred", L> = {
+// Grades 3, 2, 1 and 0 of the audit. The matrix draws 1 and 0 with the same mark.
+export const RADIO_GRADE: Record<"full" | "part" | "inferred" | "notFound", L> = {
   full: { en: "Stated in full", zh: "完整说明" },
   part: { en: "Stated in part", zh: "部分说明" },
-  none: { en: "Not stated", zh: "未说明" },
-  inferred: { en: "Not stated; inferred by the auditors", zh: "未说明，由核查者推断" },
+  inferred: { en: "Inferred by the auditors", zh: "由核查者推断" },
+  notFound: { en: "Not found", zh: "未找到" },
 };
 export const RADIO_GROUP: Record<string, L> = {
   V2X: { en: "V2X", zh: "V2X" },

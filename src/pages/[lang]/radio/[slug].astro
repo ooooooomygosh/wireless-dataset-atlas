@@ -2,9 +2,10 @@
 import type { GetStaticPaths } from "astro";
 import Base from "../../../layouts/Base.astro";
 import RadioMark from "../../../components/RadioMark.astro";
+import RadioEvidence from "../../../components/RadioEvidence.astro";
 import { allDatasets, t, LANGS, type Lang } from "../../../lib/data.ts";
 import { RADIO_ITEM, RADIO_GROUP } from "../../../i18n/enums.ts";
-import { radio, radioRepo, radioSlug, radioPath, gradeKind, gradeLabel, tally, docsOnly, gradedFrom, reviewLabel, readOn, catalogIdOf, fieldRows, recordTable } from "../../../lib/radio.ts";
+import { radio, radioRepo, radioSlug, radioPath, gradeKind, gradeLabel, tally, docsOnly, gradedFrom, reviewLabel, readIn, catalogIdOf, fieldRows, recordTable } from "../../../lib/radio.ts";
 
 export const getStaticPaths = (() =>
   LANGS.flatMap((lang) => radio.releases.map((r) => ({ params: { lang, slug: radioSlug(r.id) }, props: { r } })))) satisfies GetStaticPaths;
@@ -12,11 +13,11 @@ export const getStaticPaths = (() =>
 const lang = Astro.params.lang as Lang;
 const { r } = Astro.props;
 const catalog = (await allDatasets()).find((d) => d.id === catalogIdOf(r));
-const en = lang === "zh" ? "en" : undefined; // findings, quotations and datasheet values stay in English
-const date = readOn(lang);
+const en = lang === "zh" ? "en" : undefined; // findings, the scope line and datasheet values stay in English
+const date = readIn(lang);
 const key: [string, string][] = [
   [t(lang, "radio.version"), r.version_or_date],
-  [t(lang, "radio.readOn"), date],
+  [t(lang, "radio.readIn"), date],
   [t(lang, "radio.gradedFrom"), gradedFrom(r, lang)],
   [t(lang, "radio.review"), reviewLabel(r, lang)],
   [t(lang, "radio.summary"), t(lang, "radio.summary.value", tally(r))],
@@ -45,8 +46,9 @@ const units = recordTable(r.radio_units);
     {key.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
   </dl>
   <div class="rd-notes">
-    <p>{t(lang, "radio.review.note")} <a href={radioRepo.issues} rel="noopener">{t(lang, "radio.contestThis")} ↗</a></p>
+    <p><b>{t(lang, "radio.scopeRead")}</b> <span lang={en}>{r.scope}</span></p>
     {docsOnly(r) && <p>{t(lang, "radio.gated")}</p>}
+    <p>{t(lang, "radio.review.note")} <a href={radioRepo.issues} rel="noopener">{t(lang, "radio.contestThis")} ↗</a></p>
   </div>
 
   <div class="detail-grid">
@@ -59,17 +61,10 @@ const units = recordTable(r.radio_units);
           <section class="block rd-item" id={radioSlug(item.id)}>
             <div class="rd-panel-h">
               <h2>{RADIO_ITEM[item.id][lang]}</h2>
-              <span class={`rd-grade ${kind}`}><RadioMark kind={kind} />{gradeLabel(c, lang)}</span>
+              <span class={`rd-grade ${kind}`}><RadioMark kind={kind} />{gradeLabel(c.grade, lang)}</span>
             </div>
             <p class="faint small rd-what">{t(lang, `radio.tier.${item.tier}`)} · {RADIO_ITEM[item.id].what[lang]}</p>
-            <h3 class="sub">{t(lang, "radio.finding")}</h3>
-            <p class="body" lang={en}>{c.finding}</p>
-            <h3 class="sub">{t(lang, kind === "none" ? "radio.quote.nearest" : "radio.quote")}</h3>
-            <blockquote class="rd-quote" lang={en} cite={c.source_url}>
-              <p>{c.quotation}</p>
-              <footer>{c.locator} · <a href={c.source_url} rel="noopener">{c.source_display} ↗</a></footer>
-            </blockquote>
-            <p class="faint small">{t(lang, "radio.entries", { stated: c.entries_stated, total: c.entries_total })}</p>
+            <RadioEvidence cell={c} lang={lang} heading="h3" />
             <h3 class="sub">{t(lang, "radio.fields")}</h3>
             {rows.length > 0 ? (
               <dl class="spec rd-fields" lang={en}>
@@ -88,14 +83,6 @@ const units = recordTable(r.radio_units);
                 ))}
               </dl>
             ) : <p class="faint small">{t(lang, "radio.fields.none")}</p>}
-            {c.sheet_sources.length > 0 && (
-              <details class="io-box">
-                <summary>{t(lang, "radio.sheetSources", { n: c.sheet_sources.length })}</summary>
-                <ul class="plain rd-sources" lang={en}>
-                  {c.sheet_sources.map((s) => <li>{s.locator} · <a href={s.url} rel="noopener">{s.display} ↗</a></li>)}
-                </ul>
-              </details>
-            )}
           </section>
         );
       })}
@@ -116,7 +103,7 @@ const units = recordTable(r.radio_units);
       <ul class="side-list">
         {radio.items.map((item) => {
           const c = r.cells[item.id];
-          return <li><a href={`#${radioSlug(item.id)}`}>{RADIO_ITEM[item.id][lang]}</a><div class="sub"><RadioMark kind={gradeKind(c.grade)} /> {gradeLabel(c, lang)}</div></li>;
+          return <li><a href={`#${radioSlug(item.id)}`}>{RADIO_ITEM[item.id][lang]}</a><div class="sub"><RadioMark kind={gradeKind(c.grade)} /> {gradeLabel(c.grade, lang)}</div></li>;
         })}
         {units.rows.length > 0 && <li><a href="#units">{t(lang, "radio.units")}</a></li>}
       </ul>
