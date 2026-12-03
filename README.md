@@ -46,7 +46,7 @@ Paper titles, authors, venues and citation counts come from [OpenAlex](https://o
 
 Each dataset page also carries a capability matrix (what the data provides, what can be derived, what only a simulator produces), a version history, a detailed overview, how every signal is captured, and the generation pipeline from source to labels, where the sources describe them. The previous single-page version is preserved at the `v1.4.0` tag.
 
-The [Radio datasheets](https://wireless-dataset-atlas.vercel.app/en/radio/) section hosts an audit of 15 public measured millimeter-wave beam-sweep releases: what each one states about the radio that recorded it, with a quotation and a source for every entry. Its source is the [radio-datasheet](https://github.com/ooooooomygosh/radio-datasheet) repository.
+The [Radio datasheets](https://wireless-dataset-atlas.vercel.app/en/radio/) section hosts an audit of 15 public measured millimeter-wave beam-sweep releases: what each one states about the radio that recorded it. Every grade comes with what is documented, what remains open, and its sources. The data come from the [radio-datasheet](https://github.com/ooooooomygosh/radio-datasheet) repository.
 
 ## Repository layout
 

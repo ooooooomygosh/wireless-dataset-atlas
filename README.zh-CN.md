@@ -46,7 +46,7 @@
 
 每个数据集页面还包含能力矩阵（数据直接提供什么、可推导什么、仅模拟器能产生什么）、版本历史、详细简介、各信号的采集方式，以及来源描述过的从原始数据到标签的生成链路。旧的单页版本保存在 `v1.4.0` 标签。
 
-[电台说明书](https://wireless-dataset-atlas.vercel.app/zh/radio/)栏目收录一项核查：15 个公开的毫米波波束扫描实测发布各自对采集所用的电台说明了什么，每一项都附原文引述和出处。数据来自 [radio-datasheet](https://github.com/ooooooomygosh/radio-datasheet) 仓库。
+[电台说明书](https://wireless-dataset-atlas.vercel.app/zh/radio/)栏目收录一项核查：15 个公开的毫米波波束扫描实测发布各自对采集所用的电台说明了什么。每项评级都列出已写明的内容、尚待确认的内容和出处。数据来自 [radio-datasheet](https://github.com/ooooooomygosh/radio-datasheet) 仓库。
 
 ## 仓库结构
 

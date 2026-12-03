@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.3.1
+
+- Radio datasheets follow version 1.1.0 of the `radio-datasheet` audit, a second pass over all 90 grades that changed ten marks. In full, of 15 releases: beam index map 5 (was 7), value units and reference 5, probe set, order and timing 2, report format 0, scene-to-unit map 0, measured per-beam responses 2 (was 3). No release states more than two items in full.
+- Each matrix cell and each item of a release page now shows what is documented, what remains open, and the cited sources with their locators. Verbatim quotations and the count of required entries are gone, as they are from the audit.
+- The matrix has a second count column for items stated at least in part. Grades 0 and 1 keep one mark and are labeled "Not found" and "Inferred by the auditors".
+- Release pages state what was read for the sheet, and their Release button opens the release's own page. The index page gives the scope rule, the two passes with a link to the audit's changelog, and the four releases graded without their data files.
+- `scripts/sync-radio.mjs` reads `audit/sources.csv` and the `maintainer_review` block of each datasheet and stops when the tables and the datasheets disagree. `scripts/validate-radio.mjs` checks the new shape, both count columns and the 160 sources.
+
 ## 2.3.0
 
 - Added a Radio datasheets section (`/en/radio/`, `/zh/radio/`): an audit of what 15 public measured millimeter-wave beam-sweep releases state about the radio that recorded them. A matrix covers the six items of the radio record (beam index map, value units and reference, probe set, order and timing, report format, scene-to-unit map, measured per-beam responses), and every cell opens its finding, the quotation it rests on and the source.
