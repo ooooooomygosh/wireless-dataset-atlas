@@ -64,7 +64,6 @@ export const radioRepo = {
   template: `${RADIO_REPO}/blob/main/datasheet/radio_datasheet.template.json`,
   checker: `${RADIO_REPO}/blob/main/datasheet/check_datasheet.py`,
   rubric: `${RADIO_REPO}/blob/main/audit/RUBRIC.md`,
-  changelog: `${RADIO_REPO}/blob/main/CHANGELOG.md`,
   recordCheck: `${RADIO_REPO}/tree/main/checkers/verify_record`,
   loaderVectors: `${RADIO_REPO}/tree/main/checkers/loader_test_vectors`,
   issues: `${RADIO_REPO}/issues/new/choose`,

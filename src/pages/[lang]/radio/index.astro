@@ -36,9 +36,8 @@ const repoName = radioRepo.root.replace("https://github.com/", "");
     <p class="body" style="margin-top:16px">{t(lang, "radio.record.why")}</p>
     <h3 class="sub">{t(lang, "radio.scope")}</h3>
     <p class="body">{t(lang, "radio.scope.p", { n, date: readIn(lang) })}</p>
-    <p class="body">{t(lang, "radio.scope.passes")} <a href={radioRepo.changelog} rel="noopener">{t(lang, "radio.scope.changelog")} ↗</a></p>
     <p class="body">{t(lang, "radio.scope.access")}</p>
-    <p class="body">{t(lang, "radio.scope.source", { version: radio.source_version })} <a href={radioRepo.root} rel="noopener">{repoName} ↗</a></p>
+    <p class="body">{t(lang, "radio.scope.source")} <a href={radioRepo.root} rel="noopener">{repoName} ↗</a> <span class="faint">{t(lang, "radio.scope.version", { version: radio.source_version })}</span></p>
   </section>
 
   <section id="matrix" class="section rd-anchor">
