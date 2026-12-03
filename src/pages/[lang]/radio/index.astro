@@ -4,11 +4,10 @@ import Base from "../../../layouts/Base.astro";
 import RadioMatrix from "../../../components/RadioMatrix.astro";
 import { t, LANGS, type Lang } from "../../../lib/data.ts";
 import { RADIO_ITEM } from "../../../i18n/enums.ts";
-import { radio, radioRepo, readOn, docsOnly } from "../../../lib/radio.ts";
+import { radio, radioRepo, readIn } from "../../../lib/radio.ts";
 export const getStaticPaths = (() => LANGS.map((lang) => ({ params: { lang } }))) satisfies GetStaticPaths;
 const lang = Astro.params.lang as Lang;
 const n = radio.releases.length;
-const gated = radio.releases.filter(docsOnly).length;
 const tiers = ([0, 1] as const).map((tier) => ({ tier, items: radio.items.filter((i) => i.tier === tier) }));
 const repoName = radioRepo.root.replace("https://github.com/", "");
 ---
@@ -36,13 +35,15 @@ const repoName = radioRepo.root.replace("https://github.com/", "");
     ))}
     <p class="body" style="margin-top:16px">{t(lang, "radio.record.why")}</p>
     <h3 class="sub">{t(lang, "radio.scope")}</h3>
-    <p class="body">{t(lang, "radio.scope.p", { n, gated, date: readOn(lang) })}</p>
-    <p class="body">{t(lang, "radio.scope.source")} <a href={radioRepo.root} rel="noopener">{repoName} ↗</a></p>
+    <p class="body">{t(lang, "radio.scope.p", { n, date: readIn(lang) })}</p>
+    <p class="body">{t(lang, "radio.scope.passes")} <a href={radioRepo.changelog} rel="noopener">{t(lang, "radio.scope.changelog")} ↗</a></p>
+    <p class="body">{t(lang, "radio.scope.access")}</p>
+    <p class="body">{t(lang, "radio.scope.source", { version: radio.source_version })} <a href={radioRepo.root} rel="noopener">{repoName} ↗</a></p>
   </section>
 
   <section id="matrix" class="section rd-anchor">
     <h2>{t(lang, "radio.matrix")}</h2>
-    <p class="body">{t(lang, "radio.matrix.note")} {t(lang, "radio.matrix.none")}</p>
+    <p class="body">{t(lang, "radio.matrix.note")} {t(lang, "radio.matrix.none")} {t(lang, "radio.matrix.notFound")}</p>
     <RadioMatrix lang={lang} />
   </section>
 

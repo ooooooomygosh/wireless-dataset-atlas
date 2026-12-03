@@ -1,0 +1,19 @@
+---
+// The findings behind one grade: what is documented, what remains open, and the cited sources.
+// The matrix panels and the release pages show the same three parts under headings of their own level.
+// For an item stated in full the audit's second field holds a remark, so its heading reads "Note".
+import { t, type Lang } from "../lib/data.ts";
+import type { RadioCell } from "../lib/radio.ts";
+interface Props { cell: RadioCell; lang: Lang; heading: "h3" | "h4" }
+const { cell, lang, heading: H } = Astro.props;
+const cls = H === "h3" ? "sub" : "rd-label";
+const en = lang === "zh" ? "en" : undefined; // the audit's findings and source labels stay in English on the Chinese pages
+---
+<H class={cls}>{t(lang, "radio.documented")}</H>
+<p class="body" lang={en}>{cell.documented}</p>
+<H class={cls}>{t(lang, cell.grade === 3 ? "radio.note" : "radio.open")}</H>
+<p class="body" lang={en}>{cell.open}</p>
+<H class={cls}>{t(lang, "radio.sources")}</H>
+<ul class="rd-sources" lang={en}>
+  {cell.sources.map((s) => <li><a href={s.url} rel="noopener">{s.label} ↗</a><span>{s.locator}</span></li>)}
+</ul>

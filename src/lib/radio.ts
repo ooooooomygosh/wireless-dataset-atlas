@@ -9,18 +9,16 @@ export type RadioItem = (typeof RADIO_ITEMS)[number];
 export type GradeKind = "full" | "part" | "none";
 type Value = string | number | boolean | Value[] | { [k: string]: Value };
 
+export interface RadioSource { label: string; url: string; locator: string }
 export interface RadioCell {
   grade: 0 | 1 | 2 | 3;
-  entries_total: number;
-  entries_stated: number;
-  inferred: boolean;
-  finding: string;
-  quotation: string;
-  source_url: string;
-  source_display: string;
-  locator: string;
+  rating: "Full" | "Partial" | "Inferred" | "Not found";
+  /** What the public material documents on the item. */
+  documented: string;
+  /** What the material read leaves open. */
+  open: string;
+  sources: RadioSource[];
   fields: { [k: string]: Value };
-  sheet_sources: { url: string; display: string; locator: string }[];
 }
 export interface RadioRelease {
   id: string;
@@ -28,11 +26,13 @@ export interface RadioRelease {
   group: string;
   name: string;
   sheet_name: string;
+  /** The human-facing page of the release. */
   url: string;
   version_or_date: string;
-  contact: string | null;
   graded_from: string;
   evidence_level: string;
+  /** One line: what was read for this sheet. */
+  scope: string;
   maintainer_review: string;
   datasheet_version: string;
   json_url: string;
@@ -43,7 +43,10 @@ export interface RadioRelease {
 }
 export interface RadioBundle {
   source: string;
-  read_on: string;
+  source_version: string;
+  source_date: string;
+  /** Month in which the public material was read, YYYY-MM. */
+  read_in: string;
   items: { id: RadioItem; tier: 0 | 1; what: string }[];
   groups: string[];
   releases: RadioRelease[];
@@ -61,6 +64,7 @@ export const radioRepo = {
   template: `${RADIO_REPO}/blob/main/datasheet/radio_datasheet.template.json`,
   checker: `${RADIO_REPO}/blob/main/datasheet/check_datasheet.py`,
   rubric: `${RADIO_REPO}/blob/main/audit/RUBRIC.md`,
+  changelog: `${RADIO_REPO}/blob/main/CHANGELOG.md`,
   recordCheck: `${RADIO_REPO}/tree/main/checkers/verify_record`,
   loaderVectors: `${RADIO_REPO}/tree/main/checkers/loader_test_vectors`,
   issues: `${RADIO_REPO}/issues/new/choose`,
@@ -72,23 +76,26 @@ export const cellId = (r: RadioRelease, item: RadioItem) => `c-${radioSlug(r.id)
 
 /** The matrix shows grades 0 and 1 with one symbol. */
 export const gradeKind = (g: number): GradeKind => (g === 3 ? "full" : g === 2 ? "part" : "none");
-/** Label for the sheet of one release: grade 1 also says that the auditors inferred an entry. */
-export const gradeLabel = (c: RadioCell, lang: Lang) => RADIO_GRADE[c.grade === 1 ? "inferred" : gradeKind(c.grade)][lang];
+/** The rating in words: grades 0 and 1 share a symbol and keep separate labels. */
+const GRADE_KEY = ["notFound", "inferred", "part", "full"] as const;
+export const gradeLabel = (grade: 0 | 1 | 2 | 3, lang: Lang) => RADIO_GRADE[GRADE_KEY[grade]][lang];
 export const inFull = (item: RadioItem) => radio.releases.filter((r) => r.grades[item] === 3).length;
+export const inPart = (item: RadioItem) => radio.releases.filter((r) => r.grades[item] >= 2).length;
 export const tally = (r: RadioRelease) => {
   const n = { full: 0, part: 0, none: 0 };
   for (const item of RADIO_ITEMS) n[gradeKind(r.grades[item])]++;
   return n;
 };
-/** Releases whose data files sit behind an access gate are graded from public documentation only. */
+/** Releases whose data files were not open to the audit are graded from documentation, papers and public code. */
 export const docsOnly = (r: RadioRelease) => r.evidence_level === "documentation_only";
 export const gradedFrom = (r: RadioRelease, lang: Lang) => t(lang, docsOnly(r) ? "radio.gradedFrom.docs" : "radio.gradedFrom.files");
 export const reviewLabel = (r: RadioRelease, lang: Lang) => (r.maintainer_review === "pending" ? t(lang, "radio.review.pending") : r.maintainer_review);
 
-export function readOn(lang: Lang): string {
-  const [y, m, d] = radio.read_on.split("-").map(Number);
-  if (lang === "zh") return `${y} 年 ${m} 月 ${d} 日`;
-  return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(Date.UTC(y, m - 1, d)));
+/** The month in which the material was read, for example "December 2026". */
+export function readIn(lang: Lang): string {
+  const [y, m] = radio.read_in.split("-").map(Number);
+  if (lang === "zh") return `${y} 年 ${m} 月`;
+  return new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(Date.UTC(y, m - 1, 1)));
 }
 
 /** Releases grouped in matrix order, for the column groups. */

@@ -335,8 +335,9 @@ dl.rd-spec { grid-template-columns: 250px 1fr; max-width: 900px; } dl.rd-spec dt
 .rd-legend { list-style: none; margin: 0 0 12px; padding: 0; }
 .rd-legend li { display: inline-flex; align-items: center; gap: 6px; }
 .rd-scroll { display: none; margin-bottom: 8px; }
+@media (max-width: 993px) { .rd-scroll { display: block; } } /* below this width the matrix is wider than its frame */
 .rd-wrap { position: relative; }
-.rd-matrix { table-layout: fixed; min-width: 880px; }
+.rd-matrix { table-layout: fixed; min-width: 960px; }
 .rd-matrix th, .rd-matrix td { padding: 0; text-align: center; vertical-align: middle; }
 .rd-matrix .rd-corner, .rd-matrix th[scope="row"] { position: sticky; left: 0; z-index: 2; text-align: left; padding: 9px 12px; }
 .rd-matrix .rd-corner { width: 240px; vertical-align: bottom; }
@@ -347,7 +348,7 @@ dl.rd-spec { grid-template-columns: 250px 1fr; max-width: 900px; } dl.rd-spec dt
 .rd-rels th { vertical-align: bottom; padding: 10px 0; }
 .rd-rels a { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; color: var(--ink); font-size: 13px; }
 .rd-matrix .rd-count { width: 78px; padding: 0 12px; text-align: right; }
-.rd-matrix thead .rd-count { vertical-align: bottom; padding-bottom: 10px; } .rd-matrix thead .rd-count span { display: block; font-weight: 400; }
+.rd-matrix thead .rd-count { vertical-align: bottom; padding-bottom: 10px; white-space: normal; line-height: 1.3; } .rd-matrix thead .rd-count span { display: block; margin-top: 2px; font-weight: 400; }
 .rd-matrix td.rd-count { font-weight: 600; }
 .rd-matrix .rd-tier th { text-align: left; padding: 6px 12px; background: var(--bg); color: var(--ink-3); font-weight: 400; font-size: 12px; }
 .rd-matrix .rd-tier th span { position: sticky; left: 12px; } .rd-matrix .rd-tier th b { color: var(--ink-2); font-weight: 600; }
@@ -368,20 +369,18 @@ dl.rd-spec { grid-template-columns: 250px 1fr; max-width: 900px; } dl.rd-spec dt
 .rd-grade { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; line-height: 1; padding: 5px 10px 5px 7px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); white-space: nowrap; }
 .rd-grade.full { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); color: var(--ink); }
 .rd-label { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-3); margin: 16px 0 6px; font-weight: 600; }
-.rd-quote { margin: 0 0 10px; padding: 2px 0 2px 14px; border-left: 3px solid var(--line-strong); max-width: 80ch; }
-.rd-quote p { color: var(--ink); line-height: 1.65; overflow-wrap: anywhere; }
-.rd-quote footer { margin-top: 6px; color: var(--ink-3); font-size: 13px; overflow-wrap: anywhere; }
+ul.rd-sources { list-style: none; margin: 0 0 12px; padding: 0; max-width: 80ch; font-size: 14px; overflow-wrap: anywhere; }
+.rd-sources li { padding: 7px 0; border-top: 1px solid var(--line); } .rd-sources li:last-child { border-bottom: 1px solid var(--line); }
+.rd-sources span { display: block; margin-top: 1px; color: var(--ink-3); font-size: 13px; }
 .rd-notes { margin-top: 14px; display: grid; gap: 4px; color: var(--ink-2); font-size: 14px; max-width: 96ch; }
 .rd-item { scroll-margin-top: 76px; } .rd-item .rd-what { margin-top: 6px; max-width: 74ch; }
 dl.rd-fields { grid-template-columns: minmax(0, 250px) minmax(0, 1fr); font-size: 14px; margin-bottom: 10px; }
 dl.rd-fields dt { padding-right: 12px; } dl.rd-fields dd { overflow-wrap: anywhere; }
 .rd-fields code, .rd-units code { font: 12.5px var(--mono); color: var(--ink-2); overflow-wrap: anywhere; }
 .rd-fields table, .rd-units table { font-size: 13px; } .rd-fields th, .rd-units th { white-space: normal; }
-.rd-sources { margin-top: 8px; font-size: 13px; overflow-wrap: anywhere; }
 .detail-side.rd-side { top: 72px; } .rd-side .rd-more { margin-top: 18px; }
 @media (max-width: 860px) {
-  .rd-scroll { display: block; }
-  .rd-matrix { min-width: 800px; } .rd-matrix .rd-corner { width: 132px; } .rd-matrix .rd-count { width: 64px; }
+  .rd-matrix { min-width: 860px; } .rd-matrix .rd-corner { width: 132px; } .rd-matrix .rd-count { width: 64px; }
   .rd-matrix .rd-corner, .rd-matrix th[scope="row"] { padding: 8px 10px; font-size: 13px; }
   dl.rd-spec, dl.rd-fields { grid-template-columns: minmax(0, 1fr); }
   dl.rd-spec dt, dl.rd-fields dt { border-bottom: 0; padding-bottom: 0; } dl.rd-spec dd, dl.rd-fields dd { padding-top: 2px; }
