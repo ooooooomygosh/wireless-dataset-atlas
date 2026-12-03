@@ -46,6 +46,8 @@
 
 每个数据集页面还包含能力矩阵（数据直接提供什么、可推导什么、仅模拟器能产生什么）、版本历史、详细简介、各信号的采集方式，以及来源描述过的从原始数据到标签的生成链路。旧的单页版本保存在 `v1.4.0` 标签。
 
+[电台说明书](https://wireless-dataset-atlas.vercel.app/zh/radio/)栏目收录一项核查：15 个公开的毫米波波束扫描实测发布各自对采集所用的电台说明了什么，每一项都附原文引述和出处。数据来自 [radio-datasheet](https://github.com/ooooooomygosh/radio-datasheet) 仓库。
+
 ## 仓库结构
 
 ```
@@ -55,6 +57,7 @@ data/tools.yaml        围绕数据集的数据管线、格式转换与训练代
 data/tutorials.yaml    tutorials/ 中可运行示例的说明
 public/materials/      可再分发的官方文件及其许可
 data/papers.json       论文元数据，由 scripts/papers.mjs 生成
+data/radio/            电台说明书核查数据（由 scripts/sync-radio.mjs 生成）及其与目录条目的对应关系
 src/                   Astro 站点（页面、组件、多语言）
 scripts/               校验、论文解析、链接检查
 tutorials/             DeepMIMO、Sionna RT、DeepSense 的 Python 示例
@@ -71,7 +74,7 @@ npm test           # 结构校验、论文编号、Python 测试
 npm run build      # 静态站点输出到 dist/
 ```
 
-`npm test` 运行 `scripts/validate.mjs`（结构、任务编号、重复项）和 `scripts/papers.mjs --check`（所有论文编号可解析）。Python 测试需要 NumPy 2.2。
+`npm test` 运行 `scripts/validate.mjs`（结构、任务编号、重复项）、`scripts/validate-radio.mjs`（电台说明书数据）和 `scripts/papers.mjs --check`（所有论文编号可解析）。Python 测试需要 NumPy 2.2。
 
 ## 参与贡献
 

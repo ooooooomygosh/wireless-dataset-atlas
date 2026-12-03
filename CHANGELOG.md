@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.3.0
+
+- Added a Radio datasheets section (`/en/radio/`, `/zh/radio/`): an audit of what 15 public measured millimeter-wave beam-sweep releases state about the radio that recorded them. A matrix covers the six items of the radio record (beam index map, value units and reference, probe set, order and timing, report format, scene-to-unit map, measured per-beam responses), and every cell opens its finding, the quotation it rests on and the source.
+- Each audited release has its own page with the six items, the values recorded in its datasheet, and links to the JSON and PDF sheets in the `radio-datasheet` repository. Catalog entries that the audit covers link to their radio datasheets.
+- The audit data are vendored in `data/radio/` by `scripts/sync-radio.mjs` and checked by `scripts/validate-radio.mjs` as part of `npm test`.
+- The header keeps seven sections on one line: the search box collapses to an icon below 1180 px, and the navigation scrolls sideways instead of widening the page.
+
 ## 2.2.0
 
 - Added 14 radio-map datasets: SpectrumNet was added earlier in 2.1.2; this release adds RadioMap-PCE, FARM, FR3 UxNB CKM, 3DCKM, DeepREM, Map2APS, optimal radio maps and deployments, Rome 4G/NB-IoT/5G passive measurements, Oslo and Rome NB-IoT coverage, Manaus mobile coverage, Yunnan campus 5G drive test, two indoor radio-map sets and a measured multi-source spectrum map set.
