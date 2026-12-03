@@ -39,7 +39,7 @@ for (const i of bundle.items) {
   if (i.tier !== (i.id === "responses" ? 1 : 0)) fail(`${i.id}: wrong tier`);
   if (!text(i.what)) fail(`${i.id}: no description`);
 }
-// The pages show no maintainer's address, and version 1.1.0 of the audit dropped verbatim quotations.
+// The pages show no maintainer's address and no verbatim quotation.
 if (/[\w.+-]+@[\w-]+\.[a-z]{2,}/i.test(raw)) fail("the bundle holds an e-mail address");
 if (/"(quotation|contact)"\s*:/.test(raw)) fail("the bundle holds a quotation or contact field");
 
