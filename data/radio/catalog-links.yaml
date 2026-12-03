@@ -1,0 +1,9 @@
+# Radio datasheet release id -> catalog dataset id, for releases the catalog already lists.
+# Add a pair only after matching a URL or DOI that both records cite.
+deep_sense_tb1: deepsense-6g          # deepsense6g.net scenario portal; Testbed 1 scenarios are part of the series
+deep_sense_s41: deepsense-6g          # deepsense6g.net scenario portal; the catalog entry covers Scenario 41
+deep_sense_v2v: deepsense-v2v         # deepsense6g.net Scenarios 36-39
+usc_beam_pair_iq_60: beam-pair-iq-60ghz   # doi:10.21227/cm3m-2f84, same IEEE DataPort page
+mmwave_radio_slam: mmwave-radio-slam  # doi:10.21227/xskh-dk87 resolves to the catalog's IEEE DataPort page
+mmobile_28: mmobile                   # github.com/ucsdwcsng/mMobile
+ku_leuven_26: ofdm-fmcw-blockage      # doi:10.48804/UBHZKF, the KU Leuven record that holds the entry's 26 GHz channel data
