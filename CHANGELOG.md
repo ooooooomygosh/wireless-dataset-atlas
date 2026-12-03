@@ -2,7 +2,7 @@
 
 ## 2.3.1
 
-- Radio datasheets follow version 1.2.0 of the `radio-datasheet` audit. In full, of 15 releases: beam index map 5, value units and reference 5, probe set, order and timing 2, report format 0, scene-to-unit map 0, measured per-beam responses 2. No release states more than two items in full.
+- Radio datasheets follow version 1.2.1 of the `radio-datasheet` audit. In full, of 15 releases: beam index map 5, value units and reference 5, probe set, order and timing 2, report format 0, scene-to-unit map 0, measured per-beam responses 2. No release states more than two items in full.
 - Each matrix cell and each item of a release page shows what is documented, what remains open, and the cited sources with their locators.
 - The matrix has a second count column for items stated at least in part. Grades 0 and 1 keep one mark and are labeled "Not found" and "Inferred by the auditors".
 - Release pages state what was read for the sheet, and their Release button opens the release's own page. The index page gives the scope rule and names the four releases graded without their data files.
