@@ -108,3 +108,46 @@ export const CAP_GROUP: Record<string, L> = {
   scenario: { en: "Scenario", zh: "场景" },
   propagation: { en: "Propagation mechanisms", zh: "传播机制" },
 };
+
+// Radio datasheets: the six items of the radio record, the grade marks and the release groups.
+export const RADIO_ITEM: Record<string, L & { what: L }> = {
+  index_map: {
+    en: "Beam index map", zh: "波束索引映射",
+    what: { en: "Which file column or array index holds which beam, for every swept beam.", zh: "每个扫描波束对应文件的哪一列或数组的哪个下标。" },
+  },
+  units_reference: {
+    en: "Value units and reference", zh: "数值单位与参考基准",
+    what: { en: "What the stored numbers are and what they are relative to.", zh: "存储的数值是什么量，相对于什么基准。" },
+  },
+  probe_set_order_timing: {
+    en: "Probe set, order, and timing", zh: "探测波束集、顺序与时序",
+    what: { en: "Which beams one sample measures, in what order, and when.", zh: "一个样本测量哪些波束，按什么顺序，在什么时刻。" },
+  },
+  report_format: {
+    en: "Report format", zh: "上报格式",
+    what: { en: "How readings were quantized or encoded before storage, if at all.", zh: "读数在存储前是否经过量化或编码，方式是什么。" },
+  },
+  scene_unit_map: {
+    en: "Scene-to-unit map", zh: "场景与设备对应关系",
+    what: { en: "Which radio unit, in which calibration state, recorded each scene, scenario or session.", zh: "每个场景或采集批次由哪台电台设备记录，当时处于何种校准状态。" },
+  },
+  responses: {
+    en: "Measured per-beam responses", zh: "逐波束实测响应",
+    what: {
+      en: "The measured response of every swept beam over angle, from the unit that took the measurements; a parametric form where the full pattern is proprietary.",
+      zh: "每个扫描波束随角度变化的实测响应，取自完成采集的那台设备；完整方向图不便公开时给出参数化形式。",
+    },
+  },
+};
+export const RADIO_GRADE: Record<"full" | "part" | "none" | "inferred", L> = {
+  full: { en: "Stated in full", zh: "完整说明" },
+  part: { en: "Stated in part", zh: "部分说明" },
+  none: { en: "Not stated", zh: "未说明" },
+  inferred: { en: "Not stated; inferred by the auditors", zh: "未说明，由核查者推断" },
+};
+export const RADIO_GROUP: Record<string, L> = {
+  V2X: { en: "V2X", zh: "V2X" },
+  Urban: { en: "Urban", zh: "城市" },
+  Indoor: { en: "Indoor", zh: "室内" },
+  "26-29 GHz": { en: "26–29 GHz", zh: "26–29 GHz" },
+};

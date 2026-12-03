@@ -1,0 +1,112 @@
+---
+// Items by releases. Every cell links to its panel below the table: the panel shows through :target
+// without JavaScript, and the script keeps the page in place and adds arrow-key movement.
+import RadioMark from "./RadioMark.astro";
+import { t, type Lang } from "../lib/data.ts";
+import { RADIO_ITEM, RADIO_GRADE, RADIO_GROUP } from "../i18n/enums.ts";
+import { radio, radioGroups, radioPath, radioSlug, cellId, gradeKind, gradeLabel, inFull } from "../lib/radio.ts";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const groups = radioGroups();
+const releases = groups.flatMap((g) => g.releases);
+const first = new Set(groups.map((g) => g.releases[0]?.id));
+const n = releases.length;
+const en = lang === "zh" ? "en" : undefined; // findings and quotations stay in English on the Chinese pages
+const tiers = ([0, 1] as const).map((tier) => ({ tier, items: radio.items.filter((i) => i.tier === tier) }));
+---
+<div data-radio-matrix>
+  <ul class="legend rd-legend">
+    {(["full", "part", "none"] as const).map((k) => <li><RadioMark kind={k} />{t(lang, `radio.legend.${k}`)}</li>)}
+  </ul>
+  <p class="rd-scroll faint small">{t(lang, "radio.matrix.scroll", { n })}</p>
+  <div class="table-wrap rd-wrap">
+    <table class="rd-matrix">
+      <caption class="sr">{t(lang, "radio.matrix.caption", { n })}</caption>
+      <thead>
+        <tr class="rd-groups">
+          <th class="rd-corner" rowspan="2" scope="col">{t(lang, "radio.col.item")}</th>
+          {groups.map((g) => <th class="rd-gs" colspan={g.releases.length} scope="colgroup">{RADIO_GROUP[g.id]?.[lang] ?? g.id}</th>)}
+          <th class="rd-count rd-gs" rowspan="2" scope="col">{t(lang, "radio.col.full")}<span class="faint">{t(lang, "radio.col.fullOf", { n })}</span></th>
+        </tr>
+        <tr class="rd-rels">
+          {releases.map((r) => <th class={first.has(r.id) ? "rd-gs" : undefined} scope="col"><a href={radioPath(lang, r)} title={r.name}><span>{r.short_name}</span></a></th>)}
+        </tr>
+      </thead>
+      {tiers.map(({ tier, items }) => (
+        <tbody>
+          <tr class="rd-tier"><th colspan={n + 2} scope="rowgroup"><span><b>{t(lang, `radio.tier.${tier}`)}</b> · {t(lang, `radio.tier.${tier}.name`)}</span></th></tr>
+          {items.map((item) => (
+            <tr data-item={item.id}>
+              <th scope="row">{RADIO_ITEM[item.id][lang]}</th>
+              {releases.map((r) => {
+                const kind = gradeKind(r.grades[item.id]);
+                const text = `${r.short_name}, ${RADIO_ITEM[item.id][lang]}: ${RADIO_GRADE[kind][lang]}`;
+                return (
+                  <td class={first.has(r.id) ? "rd-gs" : undefined}>
+                    <a class="rd-cell" href={`#${cellId(r, item.id)}`} data-grade={kind} title={text}><RadioMark kind={kind} /><span class="sr">{text}</span></a>
+                  </td>
+                );
+              })}
+              <td class="rd-count rd-gs num">{inFull(item.id)}</td>
+            </tr>
+          ))}
+        </tbody>
+      ))}
+    </table>
+  </div>
+
+  <div class="rd-panels" aria-live="polite">
+    <p class="rd-hint faint">{t(lang, "radio.cell.hint")}</p>
+    {radio.items.map((item) => releases.map((r) => {
+      const c = r.cells[item.id];
+      const kind = gradeKind(c.grade);
+      return (
+        <article class="rd-panel" id={cellId(r, item.id)}>
+          <div class="rd-panel-h">
+            <h3><a href={radioPath(lang, r)}>{r.name}</a> · {RADIO_ITEM[item.id][lang]}</h3>
+            <span class={`rd-grade ${kind}`}><RadioMark kind={kind} />{gradeLabel(c, lang)}</span>
+          </div>
+          <h4 class="rd-label">{t(lang, "radio.finding")}</h4>
+          <p class="body" lang={en}>{c.finding}</p>
+          <h4 class="rd-label">{t(lang, kind === "none" ? "radio.quote.nearest" : "radio.quote")}</h4>
+          <blockquote class="rd-quote" lang={en} cite={c.source_url}>
+            <p>{c.quotation}</p>
+            <footer>{c.locator} · <a href={c.source_url} rel="noopener">{c.source_display} ↗</a></footer>
+          </blockquote>
+          <p class="faint small">{t(lang, "radio.entries", { stated: c.entries_stated, total: c.entries_total })} · <a href={`${radioPath(lang, r)}#${radioSlug(item.id)}`}>{t(lang, "radio.sheet")} →</a></p>
+        </article>
+      );
+    }))}
+  </div>
+</div>
+<script>
+  const root = document.querySelector<HTMLElement>("[data-radio-matrix]")!;
+  const panels = root.querySelector<HTMLElement>(".rd-panels")!;
+  const hint = panels.querySelector<HTMLElement>(".rd-hint")!;
+  const rows = [...root.querySelectorAll<HTMLTableRowElement>("tr[data-item]")].map((tr) => [...tr.querySelectorAll<HTMLAnchorElement>("a.rd-cell")]);
+  const cells = rows.flat();
+  const idOf = (a: HTMLAnchorElement) => decodeURIComponent(a.hash.slice(1));
+  panels.classList.add("js");
+
+  function show(id: string, push = false) {
+    const cell = cells.find((a) => idOf(a) === id);
+    panels.querySelectorAll<HTMLElement>(".rd-panel").forEach((p) => p.classList.toggle("on", !!cell && p.id === id));
+    cells.forEach((a) => (a === cell ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+    hint.hidden = !!cell;
+    if (!cell) return;
+    if (push) history.replaceState(null, "", "#" + id);
+    document.getElementById(id)?.scrollIntoView({ block: "nearest" });
+  }
+  rows.forEach((row, i) => row.forEach((a, j) => {
+    a.addEventListener("click", (e) => { e.preventDefault(); show(idOf(a), true); });
+    a.addEventListener("keydown", (e) => {
+      const d: Record<string, [number, number]> = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowDown: [1, 0], ArrowUp: [-1, 0] };
+      if (!(e.key in d)) return;
+      const next = rows[i + d[e.key][0]]?.[j + d[e.key][1]];
+      if (next) { e.preventDefault(); next.focus(); }
+    });
+  }));
+  const fromHash = () => show(decodeURIComponent(location.hash.slice(1)));
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
+</script>

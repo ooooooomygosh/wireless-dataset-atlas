@@ -322,3 +322,72 @@ details.io-box[open] summary { margin-bottom: 8px; }
 .cap.none { opacity: .62; } .cap.none .capmark { border-color: var(--ink-3); background: linear-gradient(45deg, transparent 44%, var(--ink-3) 44% 56%, transparent 56%); }
 .capgroup + .capgroup { margin-top: 14px; }
 .chart h4 { margin: 14px 0 6px; font-size: 13px; color: var(--ink-2); } .chart .seg { margin-bottom: 4px; }
+
+/* radio datasheets */
+.rd-anchor, .rd-panel { scroll-margin-top: 76px; }
+.rd-mark { width: 16px; height: 16px; flex: none; display: inline-block; vertical-align: -3px; color: var(--accent); }
+.rd-mark circle { fill: none; stroke: currentColor; stroke-width: 1.6; }
+.rd-mark.full circle, .rd-mark path { fill: currentColor; }
+.rd-mark.none { color: var(--ink-3); }
+dl.rd-spec { grid-template-columns: 250px 1fr; max-width: 900px; } dl.rd-spec dt { color: var(--ink); font-weight: 500; } dl.rd-spec dd { color: var(--ink-2); }
+.rd-tier-note { margin-top: 6px; }
+.rd-next h2 { margin-bottom: 14px; }
+.rd-legend { list-style: none; margin: 0 0 12px; padding: 0; }
+.rd-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.rd-scroll { display: none; margin-bottom: 8px; }
+.rd-wrap { position: relative; }
+.rd-matrix { table-layout: fixed; min-width: 880px; }
+.rd-matrix th, .rd-matrix td { padding: 0; text-align: center; vertical-align: middle; }
+.rd-matrix .rd-corner, .rd-matrix th[scope="row"] { position: sticky; left: 0; z-index: 2; text-align: left; padding: 9px 12px; }
+.rd-matrix .rd-corner { width: 240px; vertical-align: bottom; }
+.rd-matrix .rd-corner, .rd-matrix th[scope="row"] { box-shadow: 1px 0 0 var(--line); }
+.rd-matrix th[scope="row"] { background: var(--bg); color: var(--ink); font-weight: 500; font-size: 14px; white-space: normal; }
+.rd-matrix .rd-gs { border-left: 1px solid var(--line); }
+.rd-groups th { padding: 7px 4px; font-size: 12px; }
+.rd-rels th { vertical-align: bottom; padding: 10px 0; }
+.rd-rels a { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; color: var(--ink); font-size: 13px; }
+.rd-matrix .rd-count { width: 78px; padding: 0 12px; text-align: right; }
+.rd-matrix thead .rd-count { vertical-align: bottom; padding-bottom: 10px; } .rd-matrix thead .rd-count span { display: block; font-weight: 400; }
+.rd-matrix td.rd-count { font-weight: 600; }
+.rd-matrix .rd-tier th { text-align: left; padding: 6px 12px; background: var(--bg); color: var(--ink-3); font-weight: 400; font-size: 12px; }
+.rd-matrix .rd-tier th span { position: sticky; left: 12px; } .rd-matrix .rd-tier th b { color: var(--ink-2); font-weight: 600; }
+.rd-matrix .rd-tier:hover { background: none; }
+.rd-matrix tbody tr:last-child td, .rd-matrix tbody tr:last-child th { border-bottom: 1px solid var(--line); }
+.rd-matrix tbody:last-child tr:last-child td, .rd-matrix tbody:last-child tr:last-child th { border-bottom: 0; }
+.rd-cell { display: grid; place-items: center; height: 44px; position: relative; }
+.rd-cell:hover { background: var(--accent-soft); }
+.rd-cell:focus-visible { outline-offset: -2px; }
+.rd-cell[aria-current="true"] { background: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--accent); border-radius: 4px; }
+.rd-panels { margin-top: 14px; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+.rd-panel { display: none; }
+.rd-panels:not(.js) .rd-panel:target, .rd-panels.js .rd-panel.on { display: block; }
+.rd-panels:not(.js):has(.rd-panel:target) .rd-hint { display: none; }
+.rd-panel > :last-child { margin-bottom: 0; }
+.rd-panel-h { display: flex; justify-content: space-between; align-items: center; gap: 8px 14px; flex-wrap: wrap; }
+.rd-panel-h h3 { font-size: 16px; } .rd-panel-h h3 a { color: var(--ink); }
+.rd-grade { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; line-height: 1; padding: 5px 10px 5px 7px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); white-space: nowrap; }
+.rd-grade.full { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); color: var(--ink); }
+.rd-label { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-3); margin: 16px 0 6px; font-weight: 600; }
+.rd-quote { margin: 0 0 10px; padding: 2px 0 2px 14px; border-left: 3px solid var(--line-strong); max-width: 80ch; }
+.rd-quote p { color: var(--ink); line-height: 1.65; overflow-wrap: anywhere; }
+.rd-quote footer { margin-top: 6px; color: var(--ink-3); font-size: 13px; overflow-wrap: anywhere; }
+.rd-notes { margin-top: 14px; display: grid; gap: 4px; color: var(--ink-2); font-size: 14px; max-width: 96ch; }
+.rd-item { scroll-margin-top: 76px; } .rd-item .rd-what { margin-top: 6px; max-width: 74ch; }
+dl.rd-fields { grid-template-columns: minmax(0, 250px) minmax(0, 1fr); font-size: 14px; margin-bottom: 10px; }
+dl.rd-fields dt { padding-right: 12px; } dl.rd-fields dd { overflow-wrap: anywhere; }
+.rd-fields code, .rd-units code { font: 12.5px var(--mono); color: var(--ink-2); overflow-wrap: anywhere; }
+.rd-fields table, .rd-units table { font-size: 13px; } .rd-fields th, .rd-units th { white-space: normal; }
+.rd-sources { margin-top: 8px; font-size: 13px; overflow-wrap: anywhere; }
+.detail-side.rd-side { top: 72px; } .rd-side .rd-more { margin-top: 18px; }
+@media (max-width: 860px) {
+  .rd-scroll { display: block; }
+  .rd-matrix { min-width: 800px; } .rd-matrix .rd-corner { width: 132px; } .rd-matrix .rd-count { width: 64px; }
+  .rd-matrix .rd-corner, .rd-matrix th[scope="row"] { padding: 8px 10px; font-size: 13px; }
+  dl.rd-spec, dl.rd-fields { grid-template-columns: minmax(0, 1fr); }
+  dl.rd-spec dt, dl.rd-fields dt { border-bottom: 0; padding-bottom: 0; } dl.rd-spec dd, dl.rd-fields dd { padding-top: 2px; }
+}
+
+/* header with seven sections: compact search first, then let the nav scroll rather than widen the page */
+.nav { min-width: 0; overflow-x: auto; scrollbar-width: none; } .nav a { white-space: nowrap; flex: none; }
+@media (max-width: 1180px) { .search-open { min-width: 0; padding: 0 9px; } .search-open .lbl, .search-open kbd { display: none; } }
+@media (min-width: 861px) and (max-width: 1000px) { .site-header .wrap { gap: 12px; } .nav { margin-left: 0; gap: 2px; } .nav a { padding: 6px 7px; } }

@@ -3,6 +3,7 @@ import type { GetStaticPaths } from "astro";
 import Base from "../../../layouts/Base.astro";
 import { allDatasets, paperOf, bibtex, taskById, tools, tutorials, t, label, labels, authorsShort, formatBands, LANGS, type Lang } from "../../../lib/data.ts";
 import { specRows } from "../../../lib/view.ts";
+import { radioForDataset, radioPath } from "../../../lib/radio.ts";
 
 export const getStaticPaths = (async () => {
   const ds = await allDatasets();
@@ -25,6 +26,7 @@ const related = all
   .map((r) => r.x);
 const meta = (p: ReturnType<typeof paperOf>) => [authorsShort(p.authors), p.venue, p.year, p.cited_by ? t(lang, "papers.cited", { n: p.cited_by }) : ""].filter(Boolean).join(" · ");
 const none = t(lang, "spec.none");
+const radioSheets = radioForDataset(d.id);
 const rows = specRows(d, lang).filter(([, , v]) => v !== none);
 const myTools = tools.filter((x) => d.tools.includes(x.id));
 const myTutorials = tutorials.filter((x) => d.tutorials.includes(x.id));
@@ -71,6 +73,11 @@ const ld = { "@context": "https://schema.org", "@type": "Dataset", name: d.name,
       <div class="tags" style="margin-top:8px">
         {d.tasks.map((k) => <a class="tag" href={`/${lang}/tasks/${k}/`}>{taskById(k).name[lang]}</a>)}
       </div>
+      {radioSheets.length > 0 && (
+        <div class="tags" style="margin-top:8px">
+          {radioSheets.map((r) => <a class="tag" href={radioPath(lang, r)} title={r.name}>{t(lang, "radio.chip")} · {r.short_name}</a>)}
+        </div>
+      )}
       <p class="lead">{d.summary[lang]}</p>
     </div>
     <div class="actions">
