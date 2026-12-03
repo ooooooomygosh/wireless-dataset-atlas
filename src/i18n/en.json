@@ -201,7 +201,7 @@
   "radio.tier.1.name": "Response layer",
   "radio.tier.1.note": "Attached by the publisher where confidentiality allows.",
   "radio.scope": "Scope of the audit",
-  "radio.scope.p": "The audit covers public measured millimeter-wave releases that store a value for every swept beam; {n} releases meet this rule. Each grade rests on the release's own public material: release pages, bundled documentation and code, and file fields. The material was read on {date}. The data files of {gated} releases sit behind an access gate; those releases were graded from public documentation. Maintainer review of every sheet is pending.",
+  "radio.scope.p": "The audit covers public measured millimeter-wave releases that store a value for every swept beam; {n} releases meet this rule. Each grade rests on the release's own public material: release pages, bundled documentation and code, file fields, and the publishers' own papers. The material was read on {date}. The data files of {gated} releases sit behind an access gate; those releases were graded from public documentation. Maintainer review of every sheet is pending.",
   "radio.scope.source": "The audit is hosted with this catalog. The datasheets, the evidence table and the rubric are kept in a GitHub repository:",
   "radio.matrix": "What the releases state",
   "radio.matrix.note": "One cell per release and item. Select a cell to read the finding, the quotation and its source; a column heading opens the full sheet of that release.",
